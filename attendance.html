@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Construction Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+ <img src="images/bud.jpeg" class="logo">
+ <h1>👷 Construction Labour Management</h1>
+
+
+<body class="attendance-bg wood-bg bg-anim">
+   
+
+
+<div class="attendance-box">
+    <!--<img src="images/bud.jpeg" class="logo">-->
+
+    <div class="attendance-grid">
+
+        <div class="floating-field">
+            <input type="text" id="labourId" required>
+            <label>Labour ID</label>
+        </div>
+
+        <div class="floating-field">
+            <input type="text" id="labourName" required>
+            <label>Labour Name</label>
+        </div>
+
+        <div class="floating-field">
+            <select id="trade" required>
+                <option value="" disabled selected></option>
+                <option>Mason</option>
+                <option>Helper</option>
+                <option>Electrician</option>
+                <option>Plumber</option>
+                <option>Carpenter</option>
+            </select>
+            <label>Trade</label>
+        </div>
+
+        <div class="floating-field">
+            <input type="text" id="location" required>
+            <label>Work Location</label>
+        </div>
+
+        <div class="floating-field">
+            <select id="status" required>
+                <option value="" disabled selected></option>
+                <option>Present</option>
+                <option>On Work</option>
+                <option>Work Pending</option>
+                <option>Work Completed</option>
+                <option>Absent</option>
+            </select>
+            <label>Status</label>
+        </div>
+
+        <div class="floating-field">
+            <input type="number" id="wage" required>
+            <label>Daily Wage ₹</label>
+        </div>
+
+        <div class="floating-field full-width">
+            <input type="text" id="contractor" required>
+            <label>Contractor Name</label>
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <button onclick="markAttendance()">Submit</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+
+
+</div>
+
+<table>
+<tr>
+    <th>Date</th>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Trade</th>
+    <th>Location</th>
+    <th>Status</th>
+    <th>Wage ₹</th>
+    <th>Contractor</th>
+</tr>
+<tbody id="list"></tbody>
+</table>
+
+<p id="report"></p>
+
+<div class="action-buttons">
+    <button class="button" onclick="calculateMonthly()">
+        📊 <span>Monthly Wage</span>
+    </button>
+
+    <button class="button" onclick="contractorSummary()">
+        👷 <span>Contractor Report</span>
+    </button>
+
+    <button class="button" onclick="exportCSV()">
+        📥 <span>Export Excel</span>
+    </button>
+</div>
+
+
+
+<script src="attendance.js"></script>
+</body>
+</html>
